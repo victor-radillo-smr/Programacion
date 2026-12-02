@@ -1,0 +1,54 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package hojaDeEjercicios1;
+
+import java.util.Arrays;
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
+/**
+ *
+ * @author Alumno
+ */
+public class E9Copia {
+    
+    static int[] copiaArray (int[] arrayOrigen, int numElemArray){
+        int[] copia = new int [numElemArray];
+        
+        for (int i = 0; i < numElemArray ; i++) {
+            copia[i] = arrayOrigen[i]; 
+        }
+        return copia;
+    }
+    
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String[] args) {
+        int[] tabla_original = {1,2,3,4,5,6,7,8,9,10,11,12};
+        int posicion = 0;
+        boolean control = false;
+        Scanner sc = new Scanner(System.in);
+        
+        System.out.print("Introduce del 1 al 12 las posiciones que quiers copiar del array: ");
+        do {            
+            try {
+                posicion = sc.nextInt();
+                while (posicion < 1) {
+                    System.out.println("ERROR porfavor introduce un entero mayor que 1: ");
+                    posicion = sc.nextInt();  
+                }
+                control = true;
+            } catch (InputMismatchException e) {
+                System.out.println("ERROR. El valor introducido tiene que ser un entero porfavor introduce un valor valido: ");
+                sc.nextLine();
+            }
+        } while (!control);
+        
+        int[] tabla_copiada = copiaArray(tabla_original, posicion);
+        System.out.println(Arrays.toString(tabla_original));
+        System.out.println(Arrays.toString(tabla_copiada));
+    }
+}

@@ -48,7 +48,7 @@ public class E5MaximoValor {
         } while (!condicion);
         
         for (int i = 0; i < tabla.length; i++) {
-            tabla [i] = [sc.nextInt()];
+            tabla [i] = sc.nextInt();
         }
         int numero = maximo(tabla);
         System.out.println("Este es el valor máximo que tiene el array: " + numero);
