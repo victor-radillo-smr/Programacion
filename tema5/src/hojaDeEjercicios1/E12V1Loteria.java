@@ -23,8 +23,8 @@ public class E12V1Loteria {
     static int numeroAciertos(int tDes[], int tOrd[]){
         int contador =0;
         
-        for (int i = 0; i <= tDes.length -1; i++) {
-            for (int j = 0; j < tOrd.length -1 ; j++) {
+        for (int i = 0; i <= tDes.length - 1; i++) {
+            for (int j = 0; j < tOrd.length ; j++) {
                 if (tDes[i] == tOrd[j]) {
                     contador ++;
                 }
@@ -39,19 +39,19 @@ public class E12V1Loteria {
     public static void main(String[] args) {
         int[] premio = new int[6];
         int [] boleto = new int[6];
-        boolean control = false;
         int num = 0;
         Scanner sc = new Scanner(System.in);
         
         System.out.println("Introduce los números de tu boleto de la primitiva para ver cuantos números  has acertado.");
         
-        do {            
-            try {
-                for (int i = 0; i <= boleto.length - 1; i++) {
+        for (int i = 0; i <= boleto.length - 1; i++) {
+            boolean control = false;
+            while (!control){          
+                try {
                     System.out.print("Introduce el " + (i+1) + "º número de tu voleto: ");
                     num = sc.nextInt();
-                    while (num<0 || num> 49) {
-                        if (num<0) {
+                    while (num<1 || num> 49) {
+                        if (num<1) {
                             System.out.print("Los digitos del número de la primitiva no pueden ser negativos porfavor introduce un número positivo: ");
                             num = sc.nextInt();
                         } else {
@@ -62,12 +62,12 @@ public class E12V1Loteria {
                     boleto[i]= num;
                     premio[i]=(int)(Math.random()*49 + 1);
                     control = true;
+                } catch (InputMismatchException e) {
+                    System.out.println("ERROR. El valor introducido no es un número entero.");
+                    sc.nextLine();
                 }
-            } catch (InputMismatchException e) {
-                System.out.println("ERROR. El valor introducido no es un número entero.");
-                sc.nextLine();
             }
-        } while (!control);
+        }
         
         System.out.println(Arrays.toString(boleto));
         System.out.println(Arrays.toString(premio));

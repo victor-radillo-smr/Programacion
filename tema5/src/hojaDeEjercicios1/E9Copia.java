@@ -15,7 +15,8 @@ import java.util.Scanner;
 public class E9Copia {
     
     static int[] copiaArray (int[] arrayOrigen, int numElemArray){
-        int[] copia = new int [numElemArray];
+        int[] copia = new int [arrayOrigen.length];
+        
         
         for (int i = 0; i < numElemArray ; i++) {
             copia[i] = arrayOrigen[i]; 
@@ -32,19 +33,25 @@ public class E9Copia {
         boolean control = false;
         Scanner sc = new Scanner(System.in);
         
-        System.out.print("Introduce del 1 al 12 las posiciones que quiers copiar del array: ");
+        System.out.print("Introduce del 1 al " + tabla_original.length + " las posiciones que quieres copiar del array: ");
+        
         do {            
             try {
                 posicion = sc.nextInt();
-                while (posicion < 1) {
-                    System.out.println("ERROR porfavor introduce un entero mayor que 1: ");
-                    posicion = sc.nextInt();  
+                
+                if (posicion < 1) {
+                    System.out.print("ERROR. Por favor introduce un entero mayor o igual que 1: ");
+                } else if (posicion > tabla_original.length) {
+                    System.out.print("ERROR. El valor tiene que ser menor o igual que " + tabla_original.length + ". Introduce un valor válido: ");
+                } else {                
+                    control = true;
                 }
-                control = true;
+                
             } catch (InputMismatchException e) {
-                System.out.println("ERROR. El valor introducido tiene que ser un entero porfavor introduce un valor valido: ");
+                System.out.print("ERROR. El valor introducido tiene que ser un entero porfavor introduce un valor valido: ");
                 sc.nextLine();
             }
+            
         } while (!control);
         
         int[] tabla_copiada = copiaArray(tabla_original, posicion);
