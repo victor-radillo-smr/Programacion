@@ -39,7 +39,7 @@ public class E12V1Loteria {
     public static void main(String[] args) {
         int[] premio = new int[6];
         int [] boleto = new int[6];
-        int num = 0;
+        int num;
         Scanner sc = new Scanner(System.in);
         
         System.out.println("Introduce los números de tu boleto de la primitiva para ver cuantos números  has acertado.");
